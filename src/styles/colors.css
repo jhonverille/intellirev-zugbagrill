@@ -1,0 +1,43 @@
+/* Zugba Grill - Color System (Smoky Luxury Brutalism) */
+
+:root {
+  /* Base - Charcoal & Smoke */
+  --color-bg-primary: #0A0A0A;        /* Deep charcoal */
+  --color-bg-secondary: #1A1A1A;      /* Lighter charcoal */
+  --color-bg-elevated: #252525;       /* Elevated surfaces */
+  
+  /* Ember Glow - Primary Accent */
+  --color-ember-bright: #FF4500;      /* Bright ember */
+  --color-ember-medium: #D93B00;      /* Medium ember */
+  --color-ember-dark: #A62F00;        /* Dark ember */
+  
+  /* Fire Gradient */
+  --gradient-fire: linear-gradient(135deg, #FF4500 0%, #FFA500 50%, #FFD700 100%);
+  --gradient-fire-vertical: linear-gradient(180deg, #FF4500 0%, #FFA500 50%, #FFD700 100%);
+  
+  /* Smoke - Neutrals */
+  --color-smoke-light: #E5E5E5;       /* Light smoke (text) */
+  --color-smoke-medium: #999999;      /* Medium smoke (secondary text) */
+  --color-smoke-dark: #4A4A4A;        /* Dark smoke (borders) */
+  
+  /* Sear Marks - Accents */
+  --color-sear: #8B4513;              /* Seared brown */
+  
+  /* Shadows & Glows */
+  --shadow-ember: 0 0 20px rgba(255, 69, 0, 0.3);
+  --shadow-ember-strong: 0 0 40px rgba(255, 69, 0, 0.5);
+  --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Utility Classes */
+.bg-charcoal { background-color: var(--color-bg-primary); }
+.bg-charcoal-light { background-color: var(--color-bg-secondary); }
+.bg-elevated { background-color: var(--color-bg-elevated); }
+
+.text-smoke { color: var(--color-smoke-light); }
+.text-smoke-medium { color: var(--color-smoke-medium); }
+.text-ember { color: var(--color-ember-bright); }
+
+.gradient-fire { background: var(--gradient-fire); }
+.ember-glow { text-shadow: var(--shadow-ember); }
+.ember-glow-strong { text-shadow: var(--shadow-ember-strong); }

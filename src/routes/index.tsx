@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Box, Typography, Container } from '@mui/material';
+import { Box, Typography, Container, Button } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { motion } from 'framer-motion';
+import { CharredEdge } from '~components/primitives/CharredEdge';
+import { EmberGlow } from '~components/primitives/EmberGlow';
 
 export const Route = createFileRoute('/')({
     component: Index,
@@ -9,35 +11,102 @@ export const Route = createFileRoute('/')({
 
 function Index() {
     return (
-        <Box sx={{ bgcolor: '#121212', color: 'white', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-            <Container maxWidth="lg">
-                <Grid container spacing={4} alignItems="center">
-                    <Grid size={{ xs: 12, md: 6 }}>
+        <Box sx={{
+            bgcolor: 'var(--color-bg-primary)',
+            color: 'var(--color-smoke-light)',
+            minHeight: '90vh',
+            display: 'flex',
+            alignItems: 'center',
+            position: 'relative',
+            overflow: 'hidden',
+        }}>
+            <Container maxWidth="lg" sx={{ py: 8 }}>
+                <Grid container spacing={6} alignItems="center">
+                    {/* Left: Text Content (60%) */}
+                    <Grid size={{ xs: 12, md: 7 }}>
                         <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 1, ease: 'easeOut' }}
                         >
-                            <Typography variant="h2" component="h1" fontWeight="900" sx={{ mb: 2, textTransform: 'uppercase', letterSpacing: '-1px' }}>
-                                Authentic Flavors, <br />
-                                <Box component="span" sx={{ color: '#FF4500' }}>Unforgettable Experience!</Box>
+                            <Typography
+                                variant="h1"
+                                sx={{
+                                    fontFamily: 'var(--font-display)',
+                                    fontSize: { xs: 'var(--text-5xl)', md: 'var(--text-6xl)' },
+                                    fontWeight: 400,
+                                    textTransform: 'uppercase',
+                                    letterSpacing: 'var(--tracking-wide)',
+                                    lineHeight: 'var(--leading-tight)',
+                                    mb: 3,
+                                }}
+                            >
+                                Authentic Flavors,{' '}
+                                <EmberGlow intensity="strong" animated>
+                                    <Box component="span" sx={{ color: 'var(--color-ember-bright)', display: 'block' }}>
+                                        Unforgettable Experience!
+                                    </Box>
+                                </EmberGlow>
                             </Typography>
-                            <Typography variant="body1" sx={{ opacity: 0.8, fontSize: '1.2rem', mb: 4, maxWidth: '500px' }}>
-                                Freshly prepared, mouthwatering dishes made with love. Explore our menu and taste the difference!
+
+                            <Typography
+                                variant="body1"
+                                sx={{
+                                    fontFamily: 'var(--font-body)',
+                                    fontSize: 'var(--text-lg)',
+                                    color: 'var(--color-smoke-medium)',
+                                    lineHeight: 'var(--leading-relaxed)',
+                                    mb: 5,
+                                    maxWidth: '500px',
+                                }}
+                            >
+                                Freshly prepared, mouthwatering dishes made with love.
+                                Explore our menu and taste the difference!
                             </Typography>
+
+                            <Button
+                                variant="contained"
+                                sx={{
+                                    background: 'var(--gradient-fire)',
+                                    color: '#000',
+                                    fontFamily: 'var(--font-display)',
+                                    fontSize: 'var(--text-xl)',
+                                    fontWeight: 700,
+                                    textTransform: 'uppercase',
+                                    letterSpacing: 'var(--tracking-wide)',
+                                    px: 6,
+                                    py: 2,
+                                    borderRadius: 0, // Brutalist: no rounded corners
+                                    boxShadow: 'var(--shadow-ember-strong)',
+                                    transition: 'all 0.3s ease',
+                                    '&:hover': {
+                                        background: 'var(--gradient-fire)',
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: '0 0 60px rgba(255, 69, 0, 0.7)',
+                                    },
+                                }}
+                            >
+                                Order Now
+                            </Button>
                         </motion.div>
                     </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
+
+                    {/* Right: Charred-Edge Food Image (40%) */}
+                    <Grid size={{ xs: 12, md: 5 }}>
                         <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
+                            initial={{ opacity: 0, x: 100, rotate: -5 }}
+                            animate={{ opacity: 1, x: 0, rotate: 0 }}
+                            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
                         >
-                            <Box
-                                component="img"
+                            <CharredEdge
                                 src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Delicious Burger"
-                                sx={{ width: '100%', borderRadius: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}
+                                alt="Delicious Grilled Burger"
+                                intensity="strong"
+                                sx={{
+                                    width: '100%',
+                                    height: { xs: '300px', md: '500px' },
+                                    transform: 'rotate(-2deg)', // Brutalist asymmetry
+                                }}
                             />
                         </motion.div>
                     </Grid>
