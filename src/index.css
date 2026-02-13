@@ -1,6 +1,6 @@
 /* Zugba Grill - Global Styles */
-@import './colors.css';
-@import './typography.css';
+@import './styles/colors.css';
+@import './styles/typography.css';
 
 * {
   margin: 0;
