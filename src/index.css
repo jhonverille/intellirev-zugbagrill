@@ -14,13 +14,13 @@ body {
   font-family: var(--font-body);
   background-color: #000;
   background-image:
-    radial-gradient(circle at center, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 100%),
-    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    radial-gradient(circle at center, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.8) 100%),
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
     var(--color-bg-texture);
-  background-size: cover, cover, 1000px;
+  background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  background-repeat: no-repeat, no-repeat, repeat;
+  background-repeat: no-repeat;
   color: var(--color-smoke-light);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
