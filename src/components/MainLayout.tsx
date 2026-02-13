@@ -10,7 +10,6 @@ export const MainLayout: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             minHeight: '100vh',
-            bgcolor: 'var(--color-bg-primary)',
             color: 'var(--color-smoke-light)',
         }}>
             {/* Brutalist Header */}
@@ -18,8 +17,8 @@ export const MainLayout: React.FC = () => {
                 position="sticky"
                 elevation={0}
                 sx={{
-                    bgcolor: 'rgba(10, 10, 10, 0.95)',
-                    backdropFilter: 'blur(10px)',
+                    bgcolor: 'rgba(10, 10, 10, 0.7)',
+                    backdropFilter: 'blur(20px)',
                     borderBottom: '3px solid var(--color-ember-bright)', // Brutalist thick border
                 }}
             >

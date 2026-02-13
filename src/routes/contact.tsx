@@ -37,7 +37,7 @@ function Contact() {
     };
 
     return (
-        <Box sx={{ minHeight: '100vh', background: 'var(--color-bg-primary)', pt: 8, pb: 12 }}>
+        <Box sx={{ minHeight: '100vh', pt: 8, pb: 12 }}>
             <Container maxWidth="lg">
                 <Grid container spacing={10}>
                     {/* Left Side: Info */}

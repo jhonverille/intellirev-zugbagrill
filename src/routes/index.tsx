@@ -12,9 +12,8 @@ export const Route = createFileRoute('/')({
 function Index() {
     return (
         <Box sx={{
-            bgcolor: 'var(--color-bg-primary)',
             color: 'var(--color-smoke-light)',
-            minHeight: '90vh',
+            minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
             position: 'relative',
@@ -99,12 +98,12 @@ function Index() {
                             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
                         >
                             <CharredEdge
-                                src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Delicious Grilled Burger"
+                                src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1200&q=90"
+                                alt="Signature Zugba Grill Burger"
                                 intensity="strong"
                                 sx={{
                                     width: '100%',
-                                    height: { xs: '300px', md: '500px' },
+                                    aspectRatio: '1/1',
                                     transform: 'rotate(-2deg)', // Brutalist asymmetry
                                 }}
                             />

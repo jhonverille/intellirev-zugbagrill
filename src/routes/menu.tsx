@@ -23,7 +23,6 @@ function Menu() {
         <Box
             sx={{
                 minHeight: '100vh',
-                background: 'var(--color-bg-primary)',
                 pt: 8,
                 pb: 12,
             }}

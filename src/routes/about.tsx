@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Box, Container, Typography, Stack } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { motion } from 'framer-motion';
 import { EmberGlow } from '~components/primitives/EmberGlow';
@@ -12,8 +12,12 @@ export const Route = createFileRoute('/about')({
 
 function About() {
     return (
-        <Box sx={{ minHeight: '100vh', background: 'var(--color-bg-primary)', pt: 8, pb: 12 }}>
-            <Container maxWidth="lg">
+        <Box sx={{
+            color: 'var(--color-smoke-light)',
+            minHeight: '100vh',
+            pt: 8,
+            pb: 12,
+        }}>    <Container maxWidth="lg">
                 {/* Hero / Title Section */}
                 <Box sx={{ mb: 12, textAlign: 'left' }}>
                     <motion.div
@@ -80,7 +84,7 @@ function About() {
                             src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80"
                             alt="Grill Master at work"
                             intensity="strong"
-                            sx={{ transform: 'rotate(2deg)' }}
+                            sx={{ width: '100%', aspectRatio: '4/3', transform: 'rotate(2deg)' }}
                         />
                     </Grid>
                 </BrutalistGrid>

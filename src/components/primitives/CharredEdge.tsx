@@ -54,13 +54,17 @@ export const CharredEdge: React.FC<CharredEdgeProps> = ({
                 component="img"
                 src={src}
                 alt={alt}
+                onError={(e: any) => {
+                    e.currentTarget.src = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=90'; // Fallback to a nice dark fire/grill image
+                }}
                 sx={{
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
                     filter: filterIntensity[intensity],
-                    clipPath: 'polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%)', // Asymmetric brutalist clip
+                    clipPath: 'polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%)',
                     transition: 'filter 0.3s ease',
+                    bgcolor: 'rgba(255, 255, 255, 0.05)', // Subtle placeholder while loading
                     '&:hover': {
                         filter: `${filterIntensity[intensity]} brightness(1.1)`,
                     },

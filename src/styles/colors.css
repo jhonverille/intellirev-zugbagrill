@@ -2,27 +2,37 @@
 
 :root {
   /* Base - Charcoal & Smoke */
-  --color-bg-primary: #0A0A0A;        /* Deep charcoal */
-  --color-bg-secondary: #1A1A1A;      /* Lighter charcoal */
-  --color-bg-elevated: #252525;       /* Elevated surfaces */
-  
+  --color-bg-primary: #0A0A0A;
+  --color-bg-texture: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop');
+  --color-bg-secondary: #1A1A1A;
+  /* Lighter charcoal */
+  --color-bg-elevated: #252525;
+  /* Elevated surfaces */
+
   /* Ember Glow - Primary Accent */
-  --color-ember-bright: #FF4500;      /* Bright ember */
-  --color-ember-medium: #D93B00;      /* Medium ember */
-  --color-ember-dark: #A62F00;        /* Dark ember */
-  
+  --color-ember-bright: #FF4500;
+  /* Bright ember */
+  --color-ember-medium: #D93B00;
+  /* Medium ember */
+  --color-ember-dark: #A62F00;
+  /* Dark ember */
+
   /* Fire Gradient */
   --gradient-fire: linear-gradient(135deg, #FF4500 0%, #FFA500 50%, #FFD700 100%);
   --gradient-fire-vertical: linear-gradient(180deg, #FF4500 0%, #FFA500 50%, #FFD700 100%);
-  
+
   /* Smoke - Neutrals */
-  --color-smoke-light: #E5E5E5;       /* Light smoke (text) */
-  --color-smoke-medium: #999999;      /* Medium smoke (secondary text) */
-  --color-smoke-dark: #4A4A4A;        /* Dark smoke (borders) */
-  
+  --color-smoke-light: #E5E5E5;
+  /* Light smoke (text) */
+  --color-smoke-medium: #999999;
+  /* Medium smoke (secondary text) */
+  --color-smoke-dark: #4A4A4A;
+  /* Dark smoke (borders) */
+
   /* Sear Marks - Accents */
-  --color-sear: #8B4513;              /* Seared brown */
-  
+  --color-sear: #8B4513;
+  /* Seared brown */
+
   /* Shadows & Glows */
   --shadow-ember: 0 0 20px rgba(255, 69, 0, 0.3);
   --shadow-ember-strong: 0 0 40px rgba(255, 69, 0, 0.5);
@@ -30,14 +40,38 @@
 }
 
 /* Utility Classes */
-.bg-charcoal { background-color: var(--color-bg-primary); }
-.bg-charcoal-light { background-color: var(--color-bg-secondary); }
-.bg-elevated { background-color: var(--color-bg-elevated); }
+.bg-charcoal {
+  background-color: var(--color-bg-primary);
+}
 
-.text-smoke { color: var(--color-smoke-light); }
-.text-smoke-medium { color: var(--color-smoke-medium); }
-.text-ember { color: var(--color-ember-bright); }
+.bg-charcoal-light {
+  background-color: var(--color-bg-secondary);
+}
 
-.gradient-fire { background: var(--gradient-fire); }
-.ember-glow { text-shadow: var(--shadow-ember); }
-.ember-glow-strong { text-shadow: var(--shadow-ember-strong); }
+.bg-elevated {
+  background-color: var(--color-bg-elevated);
+}
+
+.text-smoke {
+  color: var(--color-smoke-light);
+}
+
+.text-smoke-medium {
+  color: var(--color-smoke-medium);
+}
+
+.text-ember {
+  color: var(--color-ember-bright);
+}
+
+.gradient-fire {
+  background: var(--gradient-fire);
+}
+
+.ember-glow {
+  text-shadow: var(--shadow-ember);
+}
+
+.ember-glow-strong {
+  text-shadow: var(--shadow-ember-strong);
+}
