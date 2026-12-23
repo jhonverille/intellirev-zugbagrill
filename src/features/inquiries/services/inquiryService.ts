@@ -1,4 +1,4 @@
-import { collection, addDoc, getDocs, query, orderBy, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocsFromServer, query, orderBy, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Inquiry, NewInquiry } from '../types';
 
@@ -16,7 +16,8 @@ export const inquiryService = {
 
     async getInquiries(): Promise<Inquiry[]> {
         const q = query(collection(db, INQUIRIES_COLLECTION), orderBy('createdAt', 'desc'));
-        const snapshot = await getDocs(q);
+        // getDocs returns an empty list when offline, which would look like an empty inbox.
+        const snapshot = await getDocsFromServer(q);
         return snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()

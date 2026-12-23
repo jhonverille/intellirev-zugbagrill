@@ -23,9 +23,13 @@ export const useCreateInquiry = () => {
 export const useInquiries = () => {
     const queryClient = useQueryClient();
 
-    const { data: inquiries = [], isLoading } = useQuery({
+    const { data: inquiries = [], isLoading, isError, isFetching, refetch } = useQuery({
         queryKey: ['inquiries'],
         queryFn: () => inquiryService.getInquiries(),
+        // Run even when offline, so the page shows an error instead of waiting silently.
+        networkMode: 'always',
+        // Check for new messages every time the page is opened or refocused.
+        staleTime: 0,
     });
 
     const updateStatusMutation = useMutation({
@@ -46,7 +50,12 @@ export const useInquiries = () => {
     return {
         inquiries,
         isLoading,
+        isError,
+        isFetching,
+        refetch,
         updateInquiryStatus: updateStatusMutation.mutateAsync,
         deleteInquiry: deleteMutation.mutateAsync,
+        isUpdatingStatus: updateStatusMutation.isPending,
+        isDeleting: deleteMutation.isPending,
     };
 };

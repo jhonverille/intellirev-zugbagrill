@@ -41,7 +41,7 @@ A premium, "Smoky Luxury Brutalist" web experience for Zugba Grill, powered by a
 ### Phase 4: Dynamic Integration (Next Up)
 - [ ] **Menu Sync**: Connect the public `/menu` page to fetch directly from the `menuItems` Firestore collection.
 - [ ] **Global Info Sync**: Link Footer, Contact page, and Header details (phone, hours) to the `siteSettings` collection.
-- [ ] **Lead Management**: Connect the public contact form to the `inquiries` collection.
+- [x] **Lead Management**: Connect the public contact form to the `inquiries` collection, with an admin page to read, track and delete messages.
 
 ### Phase 5: Final Polish
 - [ ] **Image Optimization**: Auto-conversion to WebP for faster load times.

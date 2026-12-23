@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid2';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
+import MailIcon from '@mui/icons-material/Mail';
 import ImageIcon from '@mui/icons-material/Image';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
@@ -22,6 +23,7 @@ function AdminDashboard() {
 
     const menuActions = [
         { title: 'Manage Menu', icon: <RestaurantMenuIcon sx={{ fontSize: 40 }} />, path: '/admin/menu', description: 'Edit dishes, prices, and descriptions.' },
+        { title: 'Inquiries', icon: <MailIcon sx={{ fontSize: 40 }} />, path: '/admin/inquiries', description: 'Read and track messages from the contact form.' },
         { title: 'Image Gallery', icon: <ImageIcon sx={{ fontSize: 40 }} />, path: '/admin/images', description: 'Update website images and food photos.' },
         { title: 'Site Settings', icon: <SettingsIcon sx={{ fontSize: 40 }} />, path: '/admin/settings', description: 'Update address, hours, and contact info.' },
     ];
@@ -42,7 +44,7 @@ function AdminDashboard() {
                 {/* Welcome Grid */}
                 <Grid container spacing={4} sx={{ width: '100%' }}>
                     {menuActions.map((action) => (
-                        <Grid key={action.title} size={{ xs: 12, md: 4 }} sx={{ display: 'flex' }}>
+                        <Grid key={action.title} size={{ xs: 12, sm: 6, md: 3 }} sx={{ display: 'flex' }}>
                             <Paper
                                 elevation={0}
                                 sx={{
