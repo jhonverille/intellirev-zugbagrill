@@ -38,8 +38,7 @@ export const BrutalistGrid: React.FC<BrutalistGridProps> = ({
     );
 };
 
-// Export size configurations for child items
-export const BrutalistGridSizes = {
+const BrutalistGridSizes = {
     'asymmetric-60-40': {
         left: { xs: 12, md: 7 },
         right: { xs: 12, md: 5 },
@@ -53,3 +52,5 @@ export const BrutalistGridSizes = {
         right: { xs: 12, md: 6 },
     },
 };
+
+export { BrutalistGridSizes };

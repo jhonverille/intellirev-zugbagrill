@@ -1,14 +1,49 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Box, Container, Typography, TextField, Button, Stack } from '@mui/material';
+import { Box, Container, Typography, TextField, Button, Stack, CircularProgress, Alert, Snackbar } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { motion } from 'framer-motion';
 import { EmberGlow } from '~components/primitives/EmberGlow';
+import { SEO } from '~components/SEO';
+import { useState } from 'react';
+import { useCreateInquiry } from '~features/inquiries/hooks/useInquiries';
 
 export const Route = createFileRoute('/contact')({
     component: Contact,
 });
 
+const sectionVariants = {
+    hidden: { opacity: 0, y: 50, filter: 'blur(10px)' },
+    visible: {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
+    }
+};
+
 function Contact() {
+    const { createInquiry, isCreating } = useCreateInquiry();
+    const [formData, setFormData] = useState({
+        fullName: '',
+        email: '',
+        message: ''
+    });
+    const [showSuccess, setShowSuccess] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        try {
+            await createInquiry(formData);
+            setFormData({ fullName: '', email: '', message: '' });
+            setShowSuccess(true);
+        } catch (err) {
+            setError('Failed to send message. Please try again.');
+            console.error(err);
+        }
+    };
+
     const inputStyles = {
         '& .MuiOutlinedInput-root': {
             borderRadius: 0,
@@ -38,14 +73,16 @@ function Contact() {
 
     return (
         <Box sx={{ minHeight: '100vh', pt: 8, pb: 12 }}>
+            <SEO title="Contact" />
             <Container maxWidth="lg">
                 <Grid container spacing={10}>
                     {/* Left Side: Info */}
                     <Grid size={{ xs: 12, md: 5 }}>
                         <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8 }}
+                            variants={sectionVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
                         >
                             <EmberGlow intensity="medium">
                                 <Typography
@@ -121,12 +158,15 @@ function Contact() {
                     {/* Right Side: Form */}
                     <Grid size={{ xs: 12, md: 7 }}>
                         <motion.div
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
+                            variants={sectionVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
                         >
                             <Box
                                 component="form"
+                                onSubmit={handleSubmit}
                                 sx={{
                                     background: 'var(--color-bg-secondary)',
                                     p: 6,
@@ -146,8 +186,35 @@ function Contact() {
                                     SEND A MESSAGE
                                 </Typography>
 
-                                <TextField fullWidth label="Full Name" variant="outlined" sx={inputStyles} />
-                                <TextField fullWidth label="Email Address" variant="outlined" sx={inputStyles} />
+                                {error && (
+                                    <Alert severity="error" sx={{ mb: 3, borderRadius: 0 }}>
+                                        {error}
+                                    </Alert>
+                                )}
+
+                                <TextField
+                                    fullWidth
+                                    label="Full Name"
+                                    variant="outlined"
+                                    sx={inputStyles}
+                                    value={formData.fullName}
+                                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                                    slotProps={{ htmlInput: { maxLength: 200 } }}
+                                    required
+                                    disabled={isCreating}
+                                />
+                                <TextField
+                                    fullWidth
+                                    label="Email Address"
+                                    variant="outlined"
+                                    sx={inputStyles}
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                    slotProps={{ htmlInput: { maxLength: 320 } }}
+                                    required
+                                    type="email"
+                                    disabled={isCreating}
+                                />
                                 <TextField
                                     fullWidth
                                     label="What's on your mind?"
@@ -155,11 +222,18 @@ function Contact() {
                                     multiline
                                     rows={4}
                                     sx={inputStyles}
+                                    value={formData.message}
+                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                    slotProps={{ htmlInput: { maxLength: 5000 } }}
+                                    required
+                                    disabled={isCreating}
                                 />
 
                                 <Button
                                     fullWidth
+                                    type="submit"
                                     variant="contained"
+                                    disabled={isCreating}
                                     sx={{
                                         background: 'var(--gradient-fire)',
                                         color: '#000',
@@ -176,13 +250,23 @@ function Contact() {
                                         },
                                     }}
                                 >
-                                    SEND FIRE
+                                    {isCreating ? <CircularProgress size={24} color="inherit" /> : 'SEND FIRE'}
                                 </Button>
                             </Box>
                         </motion.div>
                     </Grid>
                 </Grid>
             </Container>
+
+            <Snackbar
+                open={showSuccess}
+                autoHideDuration={6000}
+                onClose={() => setShowSuccess(false)}
+            >
+                <Alert onClose={() => setShowSuccess(false)} severity="success" sx={{ width: '100%', borderRadius: 0 }}>
+                    Message sent successfully! We'll get back to you soon.
+                </Alert>
+            </Snackbar>
         </Box>
     );
 }

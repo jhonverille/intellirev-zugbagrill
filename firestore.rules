@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // An admin is a signed-in user with a document at admins/{their UID}.
+    // Those documents can only be created in the Firebase console.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isText(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    // Limits match the maxLength values on the contact form.
+    function isValidInquiry(data) {
+      return data.keys().hasOnly(['fullName', 'email', 'message', 'status', 'createdAt'])
+        && isText(data.fullName, 200)
+        && isText(data.email, 320)
+        && isText(data.message, 5000)
+        && data.status == 'new'
+        && data.createdAt is int;
+    }
+
+    match /menuItems/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Visitors can send an inquiry, but only admins can see or change them.
+    match /inquiries/{inquiryId} {
+      allow create: if isValidInquiry(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Everything else, including admins/, is denied by default.
+  }
+}
