@@ -55,6 +55,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose, navIt
                     ))}
                 </List>
                 <Button
+                    component={RouterLink}
+                    to="/menu"
+                    onClick={onClose}
                     fullWidth
                     variant="contained"
                     sx={{

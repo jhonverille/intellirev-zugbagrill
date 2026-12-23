@@ -103,6 +103,8 @@ export const Header: React.FC<HeaderProps> = ({
 
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                             <Button
+                                component={RouterLink}
+                                to="/menu"
                                 variant="contained"
                                 sx={{
                                     display: { xs: 'none', sm: 'flex' },

@@ -82,6 +82,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
                         intensity="medium"
                         className="menu-item-image"
                         sx={{
+                            height: '100%',
                             transition: 'transform 0.3s ease',
                         }}
                     />

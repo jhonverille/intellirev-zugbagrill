@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link as RouterLink } from '@tanstack/react-router';
 import { Box, Typography, Container, Button } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { motion } from 'framer-motion';
@@ -68,6 +68,8 @@ function Index() {
                             </Typography>
 
                             <Button
+                                component={RouterLink}
+                                to="/menu"
                                 variant="contained"
                                 sx={{
                                     background: 'var(--gradient-fire)',
