@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://zugbagrill.com/sitemap.xml
+Sitemap: https://zugba-grill-web.web.app/sitemap.xml

@@ -26,6 +26,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
             whileHover={{ y: -10 }}
             sx={{
                 position: 'relative',
+                height: '100%',
                 background: 'var(--color-bg-secondary)',
                 border: '2px solid var(--color-smoke-dark)',
                 overflow: 'hidden',

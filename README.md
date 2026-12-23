@@ -2,6 +2,10 @@
 
 A high-performance, aesthetically driven web application for **Zugba Grill**, featuring a custom-built content management system.
 
+**Live site:** https://zugba-grill-web.web.app
+
+This is a portfolio project. The restaurant, its contact details and its team are made up.
+
 ## 🎨 Aesthetic: Smoky Luxury Brutalism
 The site uses a bold, premium design language characterized by:
 - Deep charcoal backgrounds (`#0A0A0A`).
@@ -18,9 +22,9 @@ The site uses a bold, premium design language characterized by:
 
 ## 🛠️ CMS Features
 Accessible via `/admin`, the dashboard allows real-time management of:
-- **Menu Items**: Update prices, descriptions, and photos.
-- **Business Details**: Edit address, hours, and contact information.
-- **Inquiries**: Manage leads coming from the contact form.
+- **Menu Items**: Add, edit and delete dishes, with prices, descriptions, availability and tags. Photo uploads need Firebase Storage, which is not turned on.
+- **Site Settings**: Edit the tagline, address, hours, and contact information.
+- **Inquiries**: Read, track, reply to and delete messages from the contact form.
 
 ## 📁 Documentation
 For detailed progress and technical strategies, refer to the `/docs` folder:
