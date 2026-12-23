@@ -1,7 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
+import { getFirestore } from 'firebase/firestore/lite';
 
 const firebaseConfig = {
     projectId: "zugba-grill-web",
@@ -15,9 +13,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize services
-export const auth = getAuth(app);
+// The lite version is much smaller. It has no offline cache or live updates, which this site doesn't use.
 export const db = getFirestore(app);
-export const storage = getStorage(app);
 
 export default app;

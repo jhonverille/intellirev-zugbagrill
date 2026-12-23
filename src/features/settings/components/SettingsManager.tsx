@@ -49,7 +49,7 @@ const SettingsForm = ({ initialSettings }: { initialSettings: SiteSettings }) =>
         <Box>
             <Typography variant="h5" component="h1" sx={{ fontFamily: 'var(--font-heading)', mb: 1 }}>SITE SETTINGS</Typography>
             <Typography sx={{ color: '#aaa', mb: 4 }}>
-                These details appear on the Contact page and at the bottom of every page. Leave a box empty to hide it.
+                These details appear on the home and Contact pages, and at the bottom of every page. Leave a box empty to hide it.
             </Typography>
 
             <Paper

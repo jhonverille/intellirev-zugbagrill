@@ -7,7 +7,14 @@ interface CharredEdgeProps extends BoxProps {
     src: string;
     alt: string;
     intensity?: 'light' | 'medium' | 'strong';
+    loading?: 'eager' | 'lazy';
 }
+
+// Unsplash sends a smaller modern format when asked to pick the best one for the browser.
+const optimizeSrc = (src: string) =>
+    src.startsWith('https://images.unsplash.com/') && src.includes('?') && !src.includes('auto=')
+        ? `${src}&auto=format`
+        : src;
 
 /**
  * CharredEdge - Image component with brutalist charred-edge treatment
@@ -17,6 +24,7 @@ export const CharredEdge: React.FC<CharredEdgeProps> = ({
     src,
     alt,
     intensity = 'medium',
+    loading,
     sx,
     ...props
 }) => {
@@ -52,7 +60,8 @@ export const CharredEdge: React.FC<CharredEdgeProps> = ({
         >
             <Box
                 component="img"
-                src={src}
+                loading={loading}
+                src={optimizeSrc(src)}
                 alt={alt}
                 onError={(e: any) => {
                     e.currentTarget.src = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=90'; // Fallback to a nice dark fire/grill image
