@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, Link as RouterLink } from '@tanstack/reac
 import { Box, Typography, Button, Container, Paper, IconButton } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth } from '@/lib/auth';
 import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
 import MailIcon from '@mui/icons-material/Mail';
 import SettingsIcon from '@mui/icons-material/Settings';

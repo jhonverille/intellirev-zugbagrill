@@ -80,6 +80,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
                     <CharredEdge
                         src={item.imageUrl}
                         alt={item.name}
+                        loading="lazy"
                         intensity="medium"
                         className="menu-item-image"
                         sx={{

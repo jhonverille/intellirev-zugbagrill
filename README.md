@@ -6,6 +6,16 @@ A high-performance, aesthetically driven web application for **Zugba Grill**, fe
 
 This is a portfolio project. The restaurant, its contact details and its team are made up.
 
+## 📸 Screenshots
+
+| Home page | Popular dishes |
+| --- | --- |
+| ![Home page with a burger photo and an Order Now button](./docs/screenshots/home.jpg) | ![Three popular dishes with photos and prices](./docs/screenshots/popular-dishes.jpg) |
+
+| Admin: menu | Admin: site settings |
+| --- | --- |
+| ![Admin list of dishes with edit and delete buttons](./docs/screenshots/admin-menu.jpg) | ![Admin form for the address, phone, email and opening hours](./docs/screenshots/admin-settings.jpg) |
+
 ## 🎨 Aesthetic: Smoky Luxury Brutalism
 The site uses a bold, premium design language characterized by:
 - Deep charcoal backgrounds (`#0A0A0A`).

@@ -7,12 +7,17 @@ import {
     getDocs,
     query,
     orderBy
-} from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { db, storage } from '@/lib/firebase';
+} from 'firebase/firestore/lite';
+import { db } from '@/lib/firebase';
 import type { MenuItem, NewMenuItem } from '../types';
 
 const MENU_COLLECTION = 'menuItems';
+
+// Only admins change photos, so the public menu doesn't load this.
+const loadStorage = async () => {
+    const [sdk, { storage }] = await Promise.all([import('firebase/storage'), import('@/lib/storage')]);
+    return { ...sdk, storage };
+};
 
 export const menuService = {
     async getMenuItems(): Promise<MenuItem[]> {
@@ -58,6 +63,7 @@ export const menuService = {
     async deleteMenuItem(id: string, imageUrl?: string): Promise<void> {
         if (imageUrl) {
             try {
+                const { storage, ref, deleteObject } = await loadStorage();
                 const imageRef = ref(storage, imageUrl);
                 await deleteObject(imageRef);
             } catch (err) {
@@ -68,6 +74,7 @@ export const menuService = {
     },
 
     async uploadImage(file: File): Promise<string> {
+        const { storage, ref, uploadBytes, getDownloadURL } = await loadStorage();
         const storageRef = ref(storage, `menu/${Date.now()}_${file.name}`);
         const snapshot = await uploadBytes(storageRef, file);
         return getDownloadURL(snapshot.ref);

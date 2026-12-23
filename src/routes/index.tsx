@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { CharredEdge } from '~components/primitives/CharredEdge';
 import { EmberGlow } from '~components/primitives/EmberGlow';
 import { SEO } from '~components/SEO';
+import { PopularDishes } from '~features/home/components/PopularDishes';
+import { VisitUs } from '~features/home/components/VisitUs';
 
 export const Route = createFileRoute('/')({
     component: Index,
@@ -105,7 +107,7 @@ function Index() {
                             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                         >
                             <CharredEdge
-                                src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1200&q=90"
+                                src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1000&q=75"
                                 alt="Signature Zugba Grill Burger"
                                 intensity="strong"
                                 sx={{
@@ -118,6 +120,9 @@ function Index() {
                     </Grid>
                 </Grid>
             </Container>
+
+            <PopularDishes />
+            <VisitUs />
         </Box>
     );
 }
