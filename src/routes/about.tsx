@@ -119,9 +119,9 @@ function About() {
                     </Typography>
                     <Grid container spacing={4}>
                         {[
-                            { name: 'Marcus Chen', role: 'Head Pitmaster', img: 'https://images.unsplash.com/photo-1583394838336-acd977730f5b?w=600&q=80' },
-                            { name: 'Sarah Miller', role: 'Executive Chef', img: 'https://images.unsplash.com/photo-1577214495708-4c1faee504a1?w=600&q=80' },
-                            { name: 'Devon Wright', role: 'Spice Specialist', img: 'https://images.unsplash.com/photo-1595273670150-db0c3c69d44f?w=600&q=80' }
+                            { name: 'Marcus Chen', role: 'Head Pitmaster', img: 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&h=600&fit=crop&q=80' },
+                            { name: 'Sarah Miller', role: 'Executive Chef', img: 'https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=600&h=600&fit=crop&q=80' },
+                            { name: 'Devon Wright', role: 'Spice Specialist', img: 'https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?w=600&h=600&fit=crop&q=80' }
                         ].map((chef, i) => (
                             <Grid size={{ xs: 12, md: 4 }} key={chef.name}>
                                 <motion.div

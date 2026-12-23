@@ -3,7 +3,7 @@
 :root {
   /* Base - Charcoal & Smoke */
   --color-bg-primary: #0A0A0A;
-  --color-bg-texture: url('/sample-background.png');
+  --color-bg-texture: url('/sample-background.jpg');
   --color-bg-secondary: #1A1A1A;
   /* Lighter charcoal */
   --color-bg-elevated: #252525;

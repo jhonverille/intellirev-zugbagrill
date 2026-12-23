@@ -33,7 +33,8 @@ export const MainLayout: React.FC = () => {
             flexDirection: 'column',
             minHeight: '100vh',
             color: 'var(--color-smoke-light)',
-            bgcolor: '#0a0a0a'
+            // Public pages stay transparent so the textured background on <body> shows.
+            bgcolor: isAdminPath ? '#0a0a0a' : 'transparent'
         }}>
             {!isAdminPath && (
                 <Header
