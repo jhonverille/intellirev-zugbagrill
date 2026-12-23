@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Zugba Grill - Official Website & Admin CMS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, aesthetically driven web application for **Zugba Grill**, featuring a custom-built content management system.
 
-Currently, two official plugins are available:
+## 🎨 Aesthetic: Smoky Luxury Brutalism
+The site uses a bold, premium design language characterized by:
+- Deep charcoal backgrounds (`#0A0A0A`).
+- Smoldering ember accents (Custom orange-to-fire gradients).
+- Sharp, brutalist architectural shapes.
+- Glassmorphism for floating UI elements.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
+- **Frontend**: [React 19](https://react.dev/), [Vite](https://vitejs.dev/), [TypeScript](https://www.typescriptlang.org/).
+- **Routing**: [TanStack Router](https://tanstack.com/router).
+- **Styling**: Vanilla CSS Variables + [MUI (Material UI) v6](https://mui.com/).
+- **Animations**: [Framer Motion](https://www.framer.com/motion/).
+- **Backend**: [Firebase](https://firebase.google.com/) (Auth, Firestore, Storage, Hosting).
 
-## React Compiler
+## 🛠️ CMS Features
+Accessible via `/admin`, the dashboard allows real-time management of:
+- **Menu Items**: Update prices, descriptions, and photos.
+- **Business Details**: Edit address, hours, and contact information.
+- **Inquiries**: Manage leads coming from the contact form.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📁 Documentation
+For detailed progress and technical strategies, refer to the `/docs` folder:
+- [Roadmap & Status](./docs/roadmap.md)
+- [SEO Integration Strategy](./docs/seo_strategy.md)
+- [Technical Findings](./docs/technical_findings.md)
 
-## Expanding the ESLint configuration
+## 🛠️ Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Setup
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Run Locally
+```bash
+npm run dev
 ```
+
+### Build for Production
+```bash
+npm run build
+```
+
+---
+*© 2026 Zugba Grill. Built with precision and fire.*

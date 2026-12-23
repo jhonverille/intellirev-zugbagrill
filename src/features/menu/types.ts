@@ -1,18 +1,4 @@
-// Menu data types for Zugba Grill
-
 export type MenuCategory = 'grilled' | 'crunchy' | 'veggie' | 'drinks';
-
-export interface MenuItem {
-    id: string;
-    name: string;
-    description: string;
-    price: number;
-    category: MenuCategory;
-    image: string;
-    isSpicy?: boolean;
-    isVegetarian?: boolean;
-    isPopular?: boolean;
-}
 
 export interface MenuData {
     categories: {
@@ -20,5 +6,32 @@ export interface MenuData {
         label: string;
         description: string;
     }[];
-    items: MenuItem[];
+    items: {
+        id: string;
+        name: string;
+        description: string;
+        price: number;
+        category: MenuCategory;
+        image: string;
+        isPopular?: boolean;
+        isSpicy?: boolean;
+        isVegetarian?: boolean;
+    }[];
 }
+
+export interface MenuItem {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    category: string;
+    imageUrl: string;
+    isAvailable: boolean;
+    order: number;
+    createdAt: number;
+    isPopular?: boolean;
+    isSpicy?: boolean;
+    isVegetarian?: boolean;
+}
+
+export type NewMenuItem = Omit<MenuItem, 'id' | 'createdAt'>;

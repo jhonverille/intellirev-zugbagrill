@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography, Stack } from '@mui/material';
+import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
 import { motion } from 'framer-motion';
 import { CharredEdge } from '~components/primitives/CharredEdge';
 import { EmberGlow } from '~components/primitives/EmberGlow';
@@ -14,9 +15,15 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
     return (
         <Box
             component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{
+                duration: 0.6,
+                delay: index % 3 * 0.1, // Stagger based on column
+                ease: [0.16, 1, 0.3, 1]
+            }}
+            whileHover={{ y: -10 }}
             sx={{
                 position: 'relative',
                 background: 'var(--color-bg-secondary)',
@@ -68,15 +75,30 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
                     overflow: 'hidden',
                 }}
             >
-                <CharredEdge
-                    src={item.image}
-                    alt={item.name}
-                    intensity="medium"
-                    className="menu-item-image"
-                    sx={{
-                        transition: 'transform 0.3s ease',
-                    }}
-                />
+                {item.imageUrl ? (
+                    <CharredEdge
+                        src={item.imageUrl}
+                        alt={item.name}
+                        intensity="medium"
+                        className="menu-item-image"
+                        sx={{
+                            transition: 'transform 0.3s ease',
+                        }}
+                    />
+                ) : (
+                    <Box
+                        sx={{
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            background: 'radial-gradient(circle, rgba(255, 69, 0, 0.25) 0%, var(--color-bg-elevated) 70%)',
+                            color: 'var(--color-ember-bright)',
+                        }}
+                    >
+                        <RestaurantMenuIcon sx={{ fontSize: 72, opacity: 0.6 }} />
+                    </Box>
+                )}
             </Box>
 
             {/* Content */}
@@ -113,7 +135,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({ item, index }) => {
                                 transition: 'text-shadow 0.3s ease',
                             }}
                         >
-                            ${item.price}
+                            ₱{item.price}
                         </Typography>
                     </EmberGlow>
                 </Stack>

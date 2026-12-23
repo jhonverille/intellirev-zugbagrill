@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid2';
 import { motion } from 'framer-motion';
 import { CharredEdge } from '~components/primitives/CharredEdge';
 import { EmberGlow } from '~components/primitives/EmberGlow';
+import { SEO } from '~components/SEO';
 
 export const Route = createFileRoute('/')({
     component: Index,
@@ -15,18 +16,21 @@ function Index() {
             color: 'var(--color-smoke-light)',
             minHeight: '100vh',
             display: 'flex',
+            flexDirection: 'column',
             alignItems: 'center',
             position: 'relative',
             overflow: 'hidden',
         }}>
+            <SEO title="Home" />
             <Container maxWidth="lg" sx={{ py: 8 }}>
                 <Grid container spacing={6} alignItems="center">
                     {/* Left: Text Content (60%) */}
                     <Grid size={{ xs: 12, md: 7 }}>
                         <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 1, ease: 'easeOut' }}
+                            initial={{ opacity: 0, x: -100, filter: 'blur(10px)' }}
+                            whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                         >
                             <Typography
                                 variant="h1"
@@ -93,9 +97,10 @@ function Index() {
                     {/* Right: Charred-Edge Food Image (40%) */}
                     <Grid size={{ xs: 12, md: 5 }}>
                         <motion.div
-                            initial={{ opacity: 0, x: 100, rotate: -5 }}
-                            animate={{ opacity: 1, x: 0, rotate: 0 }}
-                            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
+                            initial={{ opacity: 0, scale: 0.8, rotate: -10, filter: 'brightness(0)' }}
+                            whileInView={{ opacity: 1, scale: 1, rotate: 0, filter: 'brightness(1)' }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                         >
                             <CharredEdge
                                 src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=1200&q=90"
