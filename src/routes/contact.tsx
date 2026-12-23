@@ -6,6 +6,7 @@ import { EmberGlow } from '~components/primitives/EmberGlow';
 import { SEO } from '~components/SEO';
 import { useState } from 'react';
 import { useCreateInquiry } from '~features/inquiries/hooks/useInquiries';
+import { useSettings } from '~features/settings/hooks/useSettings';
 
 export const Route = createFileRoute('/contact')({
     component: Contact,
@@ -23,6 +24,12 @@ const sectionVariants = {
 
 function Contact() {
     const { createInquiry, isCreating } = useCreateInquiry();
+    const { settings } = useSettings();
+    const details = [
+        { title: 'LOCATION', lines: settings?.address },
+        { title: 'HOURS', lines: settings?.openingHours },
+        { title: 'RESERVATIONS', lines: [settings?.phone, settings?.email].filter(Boolean).join('\n') },
+    ].filter(({ lines }) => lines);
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
@@ -101,56 +108,23 @@ function Contact() {
                             </EmberGlow>
 
                             <Stack spacing={4}>
-                                <Box>
-                                    <Typography
-                                        sx={{
-                                            fontFamily: 'var(--font-display)',
-                                            fontSize: '24px',
-                                            color: 'var(--color-ember-bright)',
-                                            mb: 1,
-                                        }}
-                                    >
-                                        LOCATION
-                                    </Typography>
-                                    <Typography sx={{ color: 'var(--color-smoke-light)', fontSize: '18px' }}>
-                                        123 Ember Street, Smoked Valley <br />
-                                        Manila, Philippines
-                                    </Typography>
-                                </Box>
-
-                                <Box>
-                                    <Typography
-                                        sx={{
-                                            fontFamily: 'var(--font-display)',
-                                            fontSize: '24px',
-                                            color: 'var(--color-ember-bright)',
-                                            mb: 1,
-                                        }}
-                                    >
-                                        HOURS
-                                    </Typography>
-                                    <Typography sx={{ color: 'var(--color-smoke-light)', fontSize: '18px' }}>
-                                        MON - THU: 11:00 AM - 10:00 PM <br />
-                                        FRI - SUN: 11:00 AM - 12:00 AM
-                                    </Typography>
-                                </Box>
-
-                                <Box>
-                                    <Typography
-                                        sx={{
-                                            fontFamily: 'var(--font-display)',
-                                            fontSize: '24px',
-                                            color: 'var(--color-ember-bright)',
-                                            mb: 1,
-                                        }}
-                                    >
-                                        RESERVATIONS
-                                    </Typography>
-                                    <Typography sx={{ color: 'var(--color-smoke-light)', fontSize: '18px' }}>
-                                        (0912) 345 6789 <br />
-                                        hello@zugbagrill.com
-                                    </Typography>
-                                </Box>
+                                {details.map(({ title, lines }) => (
+                                    <Box key={title}>
+                                        <Typography
+                                            sx={{
+                                                fontFamily: 'var(--font-display)',
+                                                fontSize: '24px',
+                                                color: 'var(--color-ember-bright)',
+                                                mb: 1,
+                                            }}
+                                        >
+                                            {title}
+                                        </Typography>
+                                        <Typography sx={{ color: 'var(--color-smoke-light)', fontSize: '18px', whiteSpace: 'pre-line' }}>
+                                            {lines}
+                                        </Typography>
+                                    </Box>
+                                ))}
                             </Stack>
                         </motion.div>
                     </Grid>

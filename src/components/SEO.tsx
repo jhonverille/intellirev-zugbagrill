@@ -1,12 +1,14 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from '@tanstack/react-router';
+
+const SITE_URL = 'https://zugba-grill-web.web.app';
 
 interface SEOProps {
     title?: string;
     description?: string;
     keywords?: string;
     image?: string;
-    url?: string;
     type?: string;
 }
 
@@ -14,10 +16,11 @@ export const SEO: React.FC<SEOProps> = ({
     title = 'Zugba Grill | Authentic Filipino BBQ & Grill',
     description = 'Experience the best authentic Filipino BBQ and grilled specialties. High-quality ingredients, traditional recipes, and a luxury brutalist atmosphere.',
     keywords = 'Zugba Grill, Filipino BBQ, Grill, Inasal, Manila Food, BBQ Cebu, Authentic Filipino Food',
-    image = '/sample-background.jpg',
-    url = 'https://zugbagrill.com',
+    image = `${SITE_URL}/sample-background.jpg`,
     type = 'website'
 }) => {
+    const { pathname } = useLocation();
+    const url = `${SITE_URL}${pathname}`;
     const fullTitle = title.includes('Zugba Grill') ? title : `${title} | Zugba Grill`;
 
     return (

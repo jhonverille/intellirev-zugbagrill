@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
                                 color: '#fff',
                             }}
                         >
-                            {settings?.restaurantName || 'Zugba Grill'}
+                            Zugba Grill
                         </Typography>
                         <Typography
                             variant="body2"
@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
                                 maxWidth: '300px',
                             }}
                         >
-                            {settings?.heroSubTitle || 'Authentic flavors, unforgettable experience.'}
+                            {settings?.tagline}
                         </Typography>
                     </Box>
 
@@ -82,11 +82,11 @@ export const Footer: React.FC = () => {
                         >
                             Contact
                         </Typography>
-                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>
-                            {settings?.address || '123 Street, City'}
+                        <Typography variant="body2" sx={{ whiteSpace: 'pre-line', color: 'rgba(255, 255, 255, 0.9)' }}>
+                            {settings?.address}
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>
-                            {settings?.phone || '0912 345 6789'}
+                            {settings?.phone}
                         </Typography>
                     </Box>
 
@@ -102,10 +102,11 @@ export const Footer: React.FC = () => {
                                 color: '#fff',
                             }}
                         >
-                            Ordering
+                            Opening Hours
                         </Typography>
-                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>GrabFood</Typography>
-                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>FoodPanda</Typography>
+                        <Typography variant="body2" sx={{ whiteSpace: 'pre-line', color: 'rgba(255, 255, 255, 0.9)' }}>
+                            {settings?.openingHours}
+                        </Typography>
                     </Box>
                 </Stack>
 
@@ -119,7 +120,7 @@ export const Footer: React.FC = () => {
                         fontFamily: 'var(--font-body)',
                     }}
                 >
-                    © {currentYear} {settings?.restaurantName || 'Zugba Grill'}. All rights reserved.
+                    © {currentYear} Zugba Grill. All rights reserved.
                 </Typography>
             </Container>
         </Box>

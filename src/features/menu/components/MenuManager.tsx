@@ -4,6 +4,7 @@ import {
     Box,
     Typography,
     Button,
+    Checkbox,
     Table,
     TableBody,
     TableCell,
@@ -33,6 +34,12 @@ import type { NewMenuItem, MenuItem } from '../types';
 // Same categories as the public menu tabs, so every saved dish has a tab to appear in.
 const categories = menuData.categories.map((category) => category.label);
 
+const tags = [
+    { name: 'isPopular', label: 'Popular' },
+    { name: 'isSpicy', label: 'Spicy' },
+    { name: 'isVegetarian', label: 'Vegetarian' },
+] as const;
+
 // Returns '' for a category with no public tab, so the admin has to pick a valid one.
 const toKnownCategory = (value: string) =>
     categories.find((category) => category.toLowerCase() === value.toLowerCase()) ?? '';
@@ -55,6 +62,9 @@ export const MenuManager = () => {
         category: categories[0],
         imageUrl: '',
         isAvailable: true,
+        isPopular: false,
+        isSpicy: false,
+        isVegetarian: false,
         order: 0
     });
 
@@ -71,6 +81,9 @@ export const MenuManager = () => {
                 category: categories[0],
                 imageUrl: '',
                 isAvailable: true,
+                isPopular: false,
+                isSpicy: false,
+                isVegetarian: false,
                 order: menuItems.length
             });
         }
@@ -257,6 +270,22 @@ export const MenuManager = () => {
                             label="Is Available?"
                             sx={{ mt: 2 }}
                         />
+
+                        <Box sx={{ mt: 1 }}>
+                            {tags.map(({ name, label }) => (
+                                <FormControlLabel
+                                    key={name}
+                                    control={
+                                        <Checkbox
+                                            checked={Boolean(formData[name])}
+                                            onChange={(e) => setFormData({ ...formData, [name]: e.target.checked })}
+                                            sx={{ color: '#888', '&.Mui-checked': { color: 'var(--color-ember-bright)' } }}
+                                        />
+                                    }
+                                    label={label}
+                                />
+                            ))}
+                        </Box>
                     </DialogContent>
                     <DialogActions sx={{ p: 3 }}>
                         <Button onClick={handleClose} sx={{ color: '#888' }}>Cancel</Button>
