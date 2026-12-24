@@ -31,7 +31,7 @@ The site uses a bold, premium design language characterized by:
 - **Backend**: [Firebase](https://firebase.google.com/) (Auth, Firestore, Storage, Hosting).
 
 ## 🛠️ CMS Features
-Accessible via `/admin`, the dashboard allows real-time management of:
+Accessible via `/admin`, the dashboard allows management of:
 - **Menu Items**: Add, edit and delete dishes, with prices, descriptions, availability and tags. Photo uploads need Firebase Storage, which is not turned on.
 - **Site Settings**: Edit the tagline, address, hours, and contact information.
 - **Inquiries**: Read, track, reply to and delete messages from the contact form.
@@ -52,6 +52,17 @@ npm install
 ### Run Locally
 ```bash
 npm run dev
+```
+
+### Check the Code
+```bash
+npm run lint
+```
+
+### Load Sample Dishes
+Fills an empty menu. Needs Node 22.18 or newer and an admin login.
+```bash
+npm run seed
 ```
 
 ### Build for Production

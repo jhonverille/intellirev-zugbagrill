@@ -3,12 +3,12 @@ import { AppBar, Toolbar, Container, Link, Typography, Stack, Button, IconButton
 import { Link as RouterLink } from '@tanstack/react-router';
 import { motion, MotionValue } from 'framer-motion';
 import MenuIcon from '@mui/icons-material/Menu';
+import { navItems } from './navItems';
 
 interface HeaderProps {
     headerBg: MotionValue<string>;
     headerBlur: MotionValue<string>;
     headerPadding: MotionValue<string>;
-    navItems: string[];
     onMenuClick: () => void;
 }
 
@@ -16,7 +16,6 @@ export const Header: React.FC<HeaderProps> = ({
     headerBg,
     headerBlur,
     headerPadding,
-    navItems,
     onMenuClick
 }) => {
     return (
@@ -32,15 +31,15 @@ export const Header: React.FC<HeaderProps> = ({
         >
             <motion.div
                 style={{
-                    backgroundColor: headerBg as any,
-                    backdropFilter: headerBlur as any,
-                    paddingBlock: headerPadding as any,
+                    backgroundColor: headerBg,
+                    backdropFilter: headerBlur,
+                    paddingBlock: headerPadding,
                 }}
             >
                 <Container maxWidth="lg">
                     <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
                         {/* Logo */}
-                        <Link component={RouterLink as any} to="/" underline="none">
+                        <Link component={RouterLink} to="/" underline="none">
                             <Typography
                                 variant="h5"
                                 sx={{
@@ -63,11 +62,11 @@ export const Header: React.FC<HeaderProps> = ({
 
                         {/* Desktop Navigation */}
                         <Stack direction="row" spacing={4} sx={{ display: { xs: 'none', md: 'flex' } }}>
-                            {navItems.map((item) => (
+                            {navItems.map(({ label, to }) => (
                                 <Link
-                                    key={item}
-                                    component={RouterLink as any}
-                                    to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
+                                    key={to}
+                                    component={RouterLink}
+                                    to={to}
                                     sx={{
                                         fontFamily: 'var(--font-body)',
                                         fontSize: 'var(--text-base)',
@@ -96,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
                                         },
                                     }}
                                 >
-                                    {item}
+                                    {label}
                                 </Link>
                             ))}
                         </Stack>

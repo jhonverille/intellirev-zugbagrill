@@ -1,78 +1,72 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore, collection, addDoc } from "firebase/firestore";
+// Fills an empty menu with the sample dishes from src/features/menu/data/menuData.ts.
+// Run it with "npm run seed" (Node 22.18 or newer) and log in as an admin.
+import { createInterface } from 'node:readline/promises';
+import { Writable } from 'node:stream';
+import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { collection, doc, getDocs, limit, query, writeBatch } from 'firebase/firestore/lite';
+import app, { db } from '../src/lib/firebase.ts';
+import { menuData } from '../src/features/menu/data/menuData.ts';
 
-// Config from src/lib/firebase.ts (manual copy for the script)
-const firebaseConfig = {
-    apiKey: "AIzaSyAV0zBDqrYTbqxJLZADkfri-EA_YX27fy0",
-    authDomain: "zugba-grill-web.firebaseapp.com",
-    projectId: "zugba-grill-web",
-    storageBucket: "zugba-grill-web.firebasestorage.app",
-    messagingSenderId: "498009391540",
-    appId: "1:498009391540:web:b46fd51be84ea13fdab2e1"
+const askForLogin = async () => {
+    let hideTyping = false;
+    const output = new Writable({
+        write(chunk, encoding, done) {
+            if (!hideTyping) process.stdout.write(chunk, encoding);
+            done();
+        },
+    });
+    const prompt = createInterface({ input: process.stdin, output, terminal: process.stdin.isTTY });
+
+    const email = await prompt.question('Admin email: ');
+    process.stdout.write('Password (hidden while you type): ');
+    hideTyping = true;
+    const password = await prompt.question('');
+    prompt.close();
+    process.stdout.write('\n');
+
+    return { email, password };
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const seed = async () => {
+    const menu = collection(db, 'menuItems');
 
-const menuItems = [
-    {
-        name: 'Grilled Chicken',
-        description: 'Tender chicken marinated in smoky spices, charred to perfection',
-        price: 12.99,
-        category: 'Grilled',
-        imageUrl: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80',
-        isPopular: true,
-        isAvailable: true,
-        order: 0
-    },
-    {
-        name: 'Beef Kebab',
-        description: 'Succulent beef skewers with ember-grilled flavor',
-        price: 15.99,
-        category: 'Grilled',
-        imageUrl: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80',
-        isSpicy: true,
-        isAvailable: true,
-        order: 1
-    },
-    {
-        name: 'Crispy Wings',
-        description: 'Golden fried chicken wings with signature sauce',
-        price: 10.99,
-        category: 'Crunchy',
-        imageUrl: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=800&q=80',
-        isPopular: true,
-        isSpicy: true,
-        isAvailable: true,
-        order: 2
-    },
-    {
-        name: 'Mango Smoothie',
-        description: 'Tropical mango blended with yogurt',
-        price: 5.99,
-        category: 'Drinks',
-        imageUrl: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=800&q=80',
-        isPopular: true,
-        isAvailable: true,
-        order: 3
+    const existing = await getDocs(query(menu, limit(1)));
+    if (!existing.empty) {
+        console.log('The menu already has dishes, so nothing was added.');
+        return;
     }
-];
 
-async function seed() {
-    console.log("Starting seed...");
-    for (const item of menuItems) {
-        try {
-            const docRef = await addDoc(collection(db, "menuItems"), {
-                ...item,
-                createdAt: Date.now()
-            });
-            console.log("Added item with ID: ", docRef.id);
-        } catch (e) {
-            console.error("Error adding document: ", e);
-        }
-    }
-    console.log("Seed complete!");
+    const { email, password } = await askForLogin();
+    await signInWithEmailAndPassword(getAuth(app), email, password);
+
+    const categoryLabels = Object.fromEntries(menuData.categories.map(({ id, label }) => [id, label]));
+
+    // A batch adds every dish or none, so a failure can't leave half a menu.
+    const batch = writeBatch(db);
+    menuData.items.forEach(({ name, description, price, category, image, isPopular, isSpicy, isVegetarian }, order) => {
+        batch.set(doc(menu), {
+            name,
+            description,
+            price,
+            category: categoryLabels[category],
+            imageUrl: image,
+            isAvailable: true,
+            isPopular: Boolean(isPopular),
+            isSpicy: Boolean(isSpicy),
+            isVegetarian: Boolean(isVegetarian),
+            order,
+            createdAt: Date.now(),
+        });
+    });
+    await batch.commit();
+
+    console.log(`Added ${menuData.items.length} dishes.`);
+};
+
+try {
+    await seed();
     process.exit(0);
+} catch (error) {
+    console.error('Nothing was added:', error.message);
+    process.exit(1);
 }
-
-seed();

@@ -23,7 +23,7 @@ export const menuService = {
     async getMenuItems(): Promise<MenuItem[]> {
         const q = query(collection(db, MENU_COLLECTION), orderBy('order', 'asc'));
         const snapshot = await getDocs(q);
-        return snapshot.docs.map((doc: any) => ({
+        return snapshot.docs.map((doc) => ({
             id: doc.id,
             ...doc.data()
         } as MenuItem));

@@ -32,7 +32,7 @@ function AdminLogin() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       navigate({ to: '/admin' });
-    } catch (err: any) {
+    } catch (err) {
       setError('Invalid credentials or unauthorized access.');
       console.error(err);
     } finally {

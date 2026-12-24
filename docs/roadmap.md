@@ -1,58 +1,37 @@
-# Project Roadmap & Status
+# Roadmap & Status
 
-This document tracks the progress of the **Zugba Grill** website and Admin CMS project.
+Zugba Grill is a portfolio project: a restaurant website with an admin area for editing the menu, business details and customer messages. It is live at https://zugba-grill-web.web.app.
 
-## 🌟 Project Vision
-A premium, "Smoky Luxury Brutalist" web experience for Zugba Grill, powered by a custom real-time CMS for the owner to manage menu items, prices, business details, and customer inquiries without touching code.
+## Done
 
----
+**Public site**
+- Home (popular dishes, opening hours, location), Menu, About, Contact and a page-not-found screen.
+- Dishes come from the `menuItems` collection. The address, phone, email, hours and tagline come from the `settings/general` document.
+- The contact form saves messages to the `inquiries` collection.
 
-## ✅ Completed Milestones
+**Admin (`/admin`)**
+- Email and password login. Public sign-up is turned off.
+- Menu: add, edit and delete dishes, with availability and Popular, Spicy and Vegetarian tags.
+- Inquiries: read, filter, track, reply to and delete messages.
+- Site Settings: edit the tagline and contact details.
 
-### 1. Infrastructure (Firebase)
-- **Firebase Project**: Linked to `zugba-grill-web`.
-- **Services Initialized**:
-    - **Authentication**: Email/Password for Admin.
-    - **Firestore**: Collections for `menuItems`, `siteSettings`, and `inquiries`.
-    - **Storage**: Organized bucket for food images and site assets.
-    - **Hosting**: Configured for Single Page Application (SPA).
-- **Core SDK**: Firebase Modular SDK (v11+) initialized in `src/lib/firebase.ts`.
+**Infrastructure**
+- Firestore security rules: visitors can read the menu and settings and send an inquiry. Only admins can do anything else.
+- Firebase Hosting, with each page's code loaded when it is opened.
 
-### 2. Admin CMS (The Engine)
-- **Auth Guard**: Secure routing for `/admin` ensures only logged-in users see the dashboard.
-- **Brutalist Login**: Custom premium login page with glassmorphism and validation.
-- **DASHBOARD**: Central hub with navigation to Menu, Images, and Settings.
-- **Menu Manager (CRUD)**:
-    - **List View**: Real-time display of menu items from Firestore.
-    - **Creation/Editing**: Form to update name, price, description, and category.
-    - **File Upload**: Native integration with Firebase Storage for dish images.
-    - **Availability**: Instant "Sold Out" toggle.
+## Not done
 
-### 3. Frontend & Design
-- **Architecture**: Vite + React + TanStack Router.
-- **Design System**: "Smoky Luxury Brutalism" using custom HSL tokens, CSS variables, and MUI v6.
-- **Key Pages**: Home, Menu, About, Contact (Static templates).
-- **SEO**: Integrated `react-helmet-async` and structural SEO strategy.
+- **Dish photo uploads:** the code and `storage.rules` are ready, but Firebase Storage needs a paid plan. Sample dishes use Unsplash links.
+- **Automated tests and CI:** none in the repository yet.
+- **Alerts for new inquiries:** messages only appear in admin.
+- **Online ordering:** Order Now opens the menu.
+- **Firebase major upgrade:** clears the last 4 `npm audit` warnings, which come from a package that isn't in the browser code.
 
----
+## Project layout
 
-## 🚀 Work In Progress & Future Tasks
-
-### Phase 4: Dynamic Integration (Next Up)
-- [x] **Menu Sync**: Connect the public `/menu` page to fetch directly from the `menuItems` Firestore collection.
-- [x] **Global Info Sync**: Link the Footer and Contact page details (address, phone, email, hours) to the `settings/general` document, edited in `/admin/settings`.
-- [x] **Lead Management**: Connect the public contact form to the `inquiries` collection, with an admin page to read, track and delete messages.
-
-### Phase 5: Final Polish
-- [ ] **Image Optimization**: Auto-conversion to WebP for faster load times.
-- [ ] **Security Hardening**: Final review of Firestore Security Rules (Public Read / Admin Write).
-- [ ] **Deployment**: Final production build and subdomain connection.
-
----
-
-## 📂 Project Organization
-- `/docs`: Roadmap, SEO strategy, and technical findings.
-- `/src/features`: Modular logic for Auth, Menu, and Settings (hooks, services, components).
-- `/src/routes`: TanStack Router configuration for public and admin areas.
-- `/src/components`: UI building blocks and layouts.
-- `/src/lib`: Third-party initializations (Firebase).
+- `/docs`: roadmap, SEO notes and technical notes.
+- `/scripts`: `seed.js`, which fills an empty menu with sample dishes.
+- `/src/features`: code for auth, home, inquiries, menu and settings.
+- `/src/routes`: the public and admin pages.
+- `/src/components`: shared layout and interface pieces.
+- `/src/lib`: Firebase and data-fetching setup.
