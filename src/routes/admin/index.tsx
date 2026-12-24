@@ -24,7 +24,7 @@ function AdminDashboard() {
         { title: 'Manage Menu', icon: <RestaurantMenuIcon sx={{ fontSize: 40 }} />, path: '/admin/menu', description: 'Edit dishes, prices, and descriptions.' },
         { title: 'Inquiries', icon: <MailIcon sx={{ fontSize: 40 }} />, path: '/admin/inquiries', description: 'Read and track messages from the contact form.' },
         { title: 'Site Settings', icon: <SettingsIcon sx={{ fontSize: 40 }} />, path: '/admin/settings', description: 'Update address, hours, and contact info.' },
-    ];
+    ] as const;
 
     return (
         <Box sx={{ bgcolor: '#0a0a0a', minHeight: '100vh', color: 'white', pt: 4, pb: 8 }}>
@@ -76,7 +76,7 @@ function AdminDashboard() {
                                     {action.description}
                                 </Typography>
                                 <Button
-                                    component={RouterLink as any}
+                                    component={RouterLink}
                                     to={action.path}
                                     variant="outlined"
                                     sx={{

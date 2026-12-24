@@ -1,17 +1,26 @@
-# Findings - Zugba Grill Admin CMS
+# Technical Notes
 
-## Firebase Details
-- **Project ID**: zugba-grill-web
-- **Collections**:
-    - `menuItems`: Document per dish with pricing and image refs.
-    - `siteSettings`: Global config for address, hours, etc.
-    - `inquiries`: Customer contact form leads.
+## Firebase
+- **Project ID**: `zugba-grill-web`, with Firestore in `asia-southeast1`.
+- **Data**:
+    - `menuItems`: one document per dish.
+    - `settings/general`: one document with the tagline, address, phone, email and hours.
+    - `inquiries`: messages from the contact form.
+    - `admins/{uid}`: marks a user as an admin. Create these in the Firebase console.
+- **Firestore Lite**: the site uses `firebase/firestore/lite`, which is much smaller. It has no offline cache or live updates, so changes show on the next page load.
+- **Auth and Storage** have their own files in `src/lib`, so visitors to the public pages don't download them.
 
-## UI/UX Patterns (Pro Max)
-- **Admin Layout**: sidebar-controlled with table-view for management.
-- **Micro-interactions**: Spinners for uploads, toast for "Saved" states.
-- **Branding**: Dark BG (`#0A0A0A`), orange accents, readable typography (Manrope).
+## Routing
+- `src/routes/admin.tsx` sends signed-out visitors to the login page. This is for convenience only: the security rules are what protect the data.
+- `src/routeTree.gen.ts` is generated. Don't edit it by hand.
 
-## Technical Notes
-- Using Firebase v11 (Modular SDK).
-- TanStack Router protected routes for `/admin/*`.
+## Design
+- **Admin**: dark background (`#0a0a0a`) with ember accents.
+- **Fonts**: Bebas Neue for headings and Manrope for text, loaded in `index.html`.
+
+## Deploying
+```bash
+npm run build
+firebase deploy --only hosting
+```
+Deploy rule changes separately with `firebase deploy --only firestore:rules`.

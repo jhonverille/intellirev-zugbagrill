@@ -20,7 +20,6 @@ export const MainLayout: React.FC = () => {
     const headerBlur = useTransform(blurValue, (v) => `blur(${v}px)`);
     const headerPadding = useTransform(scrollY, [0, 50], ['16px', '8px']);
 
-    const navItems = ['Home', 'Menu', 'About', 'Contact'];
     const isAdminPath = location.pathname.startsWith('/admin');
 
     const handleToggleDrawer = (open: boolean) => () => {
@@ -41,7 +40,6 @@ export const MainLayout: React.FC = () => {
                     headerBg={headerBg}
                     headerBlur={headerBlur}
                     headerPadding={headerPadding}
-                    navItems={navItems}
                     onMenuClick={handleToggleDrawer(true)}
                 />
             )}
@@ -50,7 +48,6 @@ export const MainLayout: React.FC = () => {
                 <MobileDrawer
                     open={mobileOpen}
                     onClose={handleToggleDrawer(false)}
-                    navItems={navItems}
                 />
             )}
 

@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import type { User } from 'firebase/auth';
 import { Box } from '@mui/material';
 import { Helmet } from 'react-helmet-async';
 
@@ -11,8 +12,8 @@ export const Route = createFileRoute('/admin')({
     ]);
 
     // Wait for auth to initialize
-    const user = await new Promise((resolve) => {
-      const unsubscribe = onAuthStateChanged(auth, (user: any) => {
+    const user = await new Promise<User | null>((resolve) => {
+      const unsubscribe = onAuthStateChanged(auth, (user) => {
         unsubscribe();
         resolve(user);
       });

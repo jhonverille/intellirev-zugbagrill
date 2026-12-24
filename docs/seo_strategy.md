@@ -1,14 +1,14 @@
 # SEO Integration Strategy
 
-This document explains how we are baking SEO into the core of your website, rather than treating it as an afterthought.
+This document describes the SEO approach for the site. The checklist near the end shows what is in place today.
 
 ## 1. Technical Foundation (The "Engine")
 **Goal**: Ensure search engines can crawl, index, and understand your site without friction.
 
 *   **Semantic HTML**: We will use proper tags (`<header>`, `<main>`, `<article>`, `<footer>`) instead of generic `<div>` soup. This helps search engines understand the *structure* of your content.
-*   **Performance First**: By using **Vite** and **Suspense-first** architecture, we ensure fast load times (LCP) and stability (CLS). Speed is a direct ranking factor (Core Web Vitals).
+*   **Performance First**: Each page loads only its own code, which helps fast load times (LCP) and stability (CLS). Speed is a direct ranking factor (Core Web Vitals).
 *   **Mobile-First**: The design will be responsive by default, satisfying Google's mobile-first indexing requirement.
-*   **SSR/SSG Compatible**: Using modern React practices ensures content is renderable and visible to crawlers.
+*   **Rendered in the browser**: Pages are built by JavaScript, so crawlers that don't run it see an empty page. Pre-rendering would fix this.
 
 ## 2. On-Page Optimization (The "Content")
 **Goal**: Make individual pages attractive to users and relevant to search queries.
@@ -22,9 +22,9 @@ This document explains how we are baking SEO into the core of your website, rath
 ## 3. Structural & Navigation (The "Map")
 **Goal**: Help search engines discover all your pages and understand their relationship.
 
-*   **Sitemap.xml**: We will auto-generate a `sitemap.xml` file that lists all your public pages, making it easy for Google to find them.
-*   **Robots.txt**: We will configure this file to guide crawlers to your sitemap and keep them away from irrelevant admin/private pages.
-*   **Logical Routing**: Using **TanStack Router**, URL structures will be clean and descriptive (e.g., `/menu/grilled-pork` instead of `/menu?item=123`), which is better for users and SEO.
+*   **Sitemap.xml**: `public/sitemap.xml` lists the public pages. It is edited by hand.
+*   **Robots.txt**: `public/robots.txt` points crawlers to the sitemap.
+*   **Logical Routing**: Using **TanStack Router**, URL structures will be clean and descriptive (e.g., `/menu`), which is better for users and SEO.
 
 ## 4. Advanced Enhancements (The "Boost")
 **Goal**: Stand out in search results with "Rich Snippets".
@@ -33,10 +33,10 @@ This document explains how we are baking SEO into the core of your website, rath
     *   *Benefit*: This can lead to your star ratings, price range, or operating hours appearing directly in Google search results, significantly boosting visibility.
 
 ## Summary Checklist
-- [ ] **Core Web Vitals**: Fast, stable loading.
-- [ ] **Metadata**: Unique titles/descriptions for every page.
-- [ ] **Structure**: Clean HTML and URLs.
-- [ ] **Discovery**: Sitemap + Robots.txt.
+- [ ] **Core Web Vitals**: Code is split by page and photos are compressed, but scores haven't been measured.
+- [ ] **Metadata**: Every page has its own title and canonical link. Descriptions are still the same on every page.
+- [x] **Structure**: Clean HTML and URLs.
+- [x] **Discovery**: Sitemap + Robots.txt.
 - [ ] **Rich Results**: Schema Markup.
 
 ## 5. External Setup (The "Verification")

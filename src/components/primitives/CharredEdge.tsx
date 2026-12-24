@@ -63,7 +63,7 @@ export const CharredEdge: React.FC<CharredEdgeProps> = ({
                 loading={loading}
                 src={optimizeSrc(src)}
                 alt={alt}
-                onError={(e: any) => {
+                onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
                     e.currentTarget.src = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=90'; // Fallback to a nice dark fire/grill image
                 }}
                 sx={{

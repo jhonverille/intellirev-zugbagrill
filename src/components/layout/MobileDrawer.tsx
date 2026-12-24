@@ -2,14 +2,14 @@ import React from 'react';
 import { Drawer, Box, IconButton, List, ListItem, ListItemButton, ListItemText, Button } from '@mui/material';
 import { Link as RouterLink } from '@tanstack/react-router';
 import CloseIcon from '@mui/icons-material/Close';
+import { navItems } from './navItems';
 
 interface MobileDrawerProps {
     open: boolean;
     onClose: () => void;
-    navItems: string[];
 }
 
-export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose, navItems }) => {
+export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => {
     return (
         <Drawer
             anchor="right"
@@ -33,16 +33,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose, navIt
                     </IconButton>
                 </Box>
                 <List>
-                    {navItems.map((item) => (
-                        <ListItem key={item} disablePadding>
+                    {navItems.map(({ label, to }) => (
+                        <ListItem key={to} disablePadding>
                             <ListItemButton
-                                component={RouterLink as any}
-                                to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
+                                component={RouterLink}
+                                to={to}
                                 onClick={onClose}
                                 sx={{ py: 2 }}
                             >
                                 <ListItemText
-                                    primary={item}
+                                    primary={label}
                                     primaryTypographyProps={{
                                         fontFamily: 'var(--font-display)',
                                         fontSize: 'var(--text-2xl)',
